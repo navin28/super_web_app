@@ -1,0 +1,32 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Dependencies & Build
+node_modules
+dist
+dist-ssr
+coverage
+*.tsbuildinfo
+
+# Environment & Local Overrides
+.env
+.env.*
+!.env.example
+*.local
+
+# Editor & OS Files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

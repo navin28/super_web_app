@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LocalForge — 100% Local Developer Super-App</title>
+    <meta
+      name="description"
+      content="Zero-backend, privacy-first developer and vibe-coder super-app. 100% client-side execution in your browser."
+    />
+    <script>
+      (function () {
+        try {
+          const raw = localStorage.getItem('localforge-preferences');
+          const parsed = raw ? JSON.parse(raw) : null;
+          const theme = parsed?.state?.theme || 'dark';
+          const resolved =
+            theme === 'system'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+              : theme;
+          document.documentElement.classList.toggle('dark', resolved === 'dark');
+        } catch {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
