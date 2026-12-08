@@ -40,8 +40,14 @@ A fast, privacy-first, **100% client-side** web application (static SPA) bringin
 5. **Direct Localhost MCP Tester** — Connect directly from the browser via `fetch` to `http://localhost:...` or CORS-enabled HTTP MCP endpoints to initialize, list tools, and run live `tools/call` tests, complete with 1-click `supergateway` / `mcp-cors-proxy` snippets.
 6. **Agent Handoff & Workflow Visualizer** — Parse YAML/JSON multi-agent routing specs into an interactive React Flow node-and-edge graph with role styling, node inspector, and Mermaid flowchart export.
 
+### Phase 3: Document, File & Data Converters ✅
+1. **PDF / DOCX / HTML to Markdown** — Client-side conversion via `pdfjs-dist` (local worker), `mammoth/mammoth.browser`, and `turndown` with GFM table preservation for clean LLM-ready Markdown.
+2. **CSV / Parquet / JSONL SQL Explorer** — Local **DuckDB-WASM** (bundled static WASM + Worker, zero CDN calls) + virtualized `@tanstack/react-table` grid supporting 100MB+ dropped files, multi-table SQL `JOIN` / `GROUP BY`, and filtered CSV/JSON exports.
+3. **Universal Config Converter & Query Tool** — Bidirectional JSON, YAML, TOML, XML, and `.env` converter with live validation and JSONPath / JQ-style path queries.
+4. **Markdown + Diagram Studio** — Split-pane GitHub-Flavored Markdown editor with live Mermaid diagram rendering, KaTeX math typesetting, DOMPurify sanitization, and 1-click SVG / PNG / PDF export.
+5. **Structured Log / NDJSON Viewer** — Dedicated Web Worker parser for CloudWatch, GCP, Docker, and Pino JSON logs with severity filtering, dot-notation field flattening, stack trace highlighting, and a virtualized log list.
+
 ### Upcoming Phases
-- **Phase 3:** Document, File & Data Converters (PDF/DOCX/HTML to Markdown, DuckDB-WASM CSV/Parquet/JSONL SQL Explorer, Universal Config Converter, Markdown + Mermaid + KaTeX Studio, NDJSON Log Viewer)
 - **Phase 4:** Core Developer & DevOps Utilities (JWT Decoder/Verifier, cURL to Code, Regex Lab, Cron Simulator, Crypto/ID Generator, CIDR Calculator)
 - **Phase 5:** Frontend, UI & Quick Media Tools (UI Snippet Previewer, SVG Optimizer & JSX Converter, Image Compressor & Converter, Color & Contrast Checker)
 
@@ -54,7 +60,7 @@ See [zero_backend_developer_super_app_roadmap.md](./zero_backend_developer_super
 - **Framework:** React 19 + Vite 6 + TypeScript (strict)
 - **Styling:** Tailwind CSS v4 + `lucide-react`
 - **Routing & State:** React Router (`HashRouter` for static hosting) + Zustand
-- **Lazy / Worker Engines:** `js-tiktoken/lite`, `diff`, `@xyflow/react`, `js-yaml`
+- **Lazy / Worker / WASM Engines:** `js-tiktoken/lite`, `diff`, `@xyflow/react`, `js-yaml`, `@duckdb/duckdb-wasm`, `@tanstack/react-table`, `@tanstack/react-virtual`, `pdfjs-dist`, `mammoth`, `turndown`, `smol-toml`, `marked`, `mermaid`, `katex`, `dompurify`
 
 ---
 
@@ -88,10 +94,10 @@ src/
 │   ├── foundation/     # Phase 0 UI Primitives & Local Lab
 │   ├── vibe-coding/    # Phase 1 tools
 │   ├── mcp-agents/     # Phase 2 tools
-│   ├── data-docs/      # Phase 3 tools (upcoming)
+│   ├── data-docs/      # Phase 3 tools
 │   ├── dev-utils/      # Phase 4 tools (upcoming)
 │   └── frontend-media/ # Phase 5 tools (upcoming)
-├── workers/            # Dedicated Web Workers (tokenizer, schemaAudit, diff)
+├── workers/            # Dedicated Web Workers (tokenizer, schemaAudit, diff, logParser)
 └── lib/                # Shared helpers (clipboard, download, entropy, fuzzy)
 ```
 
