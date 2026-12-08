@@ -46,7 +46,7 @@ const REGEX_PRESETS: RegexPreset[] = [
     label: 'Email',
     pattern: '(?<user>[a-zA-Z0-9._%+-]+)@(?<domain>[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})',
     flags: 'g',
-    sample: `Contacts: alice.chen@localforge.dev, ops+alerts@acme.io, bad@@email`,
+    sample: `Contacts: alice.chen@localforge.cc, ops+alerts@acme.io, bad@@email`,
   },
 ];
 

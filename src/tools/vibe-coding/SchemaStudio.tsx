@@ -8,8 +8,8 @@ const SAMPLE_JSON = `{
   "createdAt": "2026-12-08T10:15:30Z",
   "user": {
     "id": 42,
-    "email": "dev@localforge.app",
-    "website": "https://localforge.app",
+    "email": "dev@localforge.cc",
+    "website": "https://localforge.cc",
     "isPro": true,
     "nickname": null
   },

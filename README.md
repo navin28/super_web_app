@@ -1,6 +1,8 @@
 # LocalForge — Zero-Backend Developer & Vibe-Coder Super-App
 
-A fast, privacy-first, **100% client-side** web application (static SPA) bringing together vibe-coding, LLM workflow, MCP/Agent routing, document conversion, and developer utilities — running entirely in browser RAM, Web Workers, and WebAssembly.
+**Live App:** https://localforge.cc
+
+A fast, privacy-first, **100% client-side** web application (static PWA) bringing together vibe-coding, LLM workflow, MCP/Agent routing, document conversion, and developer utilities — running entirely in browser RAM, Web Workers, and WebAssembly.
 
 > **100% Local — Zero Data Leaves Your Browser.** No user files, logs, or secrets are ever uploaded to a backend server. Sensitive tool inputs stay strictly in volatile RAM; only UI preferences (theme, sidebar layout, pinned tool IDs) are stored in `localStorage`.
 
