@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useParams } from 'react-router-dom';
+import { registerSW } from 'virtual:pwa-register';
 import {
   ChevronDown,
   ChevronRight,
+  Download,
   Home,
   Lock,
   Menu,
@@ -14,17 +16,25 @@ import {
   ShieldCheck,
   Sun,
   Terminal,
+  WifiOff,
   X,
 } from 'lucide-react';
+import { useToast } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { CATEGORIES, CATEGORY_MAP, getToolById, getToolsByCategory } from '@/registry/tools';
 import type { ToolCategory } from '@/registry/types';
 import { useAppStore } from '@/store/useAppStore';
 import { CommandPalette } from './CommandPalette';
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
 export function Layout() {
   const location = useLocation();
   const { toolId } = useParams<{ toolId: string }>();
+  const { info } = useToast();
 
   const theme = useAppStore((s) => s.theme);
   const toggleTheme = useAppStore((s) => s.toggleTheme);
@@ -36,7 +46,47 @@ export function Layout() {
   const pinnedToolIds = useAppStore((s) => s.pinnedToolIds);
 
   const [privacyPopoverOpen, setPrivacyPopoverOpen] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [isOffline, setIsOffline] = useState(
+    typeof navigator !== 'undefined' ? !navigator.onLine : false
+  );
   const privacyPopoverRef = useRef<HTMLDivElement | null>(null);
+
+  // Register PWA Service Worker for offline shell + CacheFirst lazy modules
+  useEffect(() => {
+    registerSW({
+      immediate: true,
+      onOfflineReady() {
+        info('Offline mode ready', 'LocalForge app shell is cached for offline use.');
+      },
+    });
+  }, [info]);
+
+  // Listen for PWA install prompt & online/offline status
+  useEffect(() => {
+    const onBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    const onOnline = () => setIsOffline(false);
+    const onOffline = () => setIsOffline(true);
+
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
+
+  const handleInstallPwa = async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    const { outcome } = await installPrompt.userChoice;
+    if (outcome === 'accepted') setInstallPrompt(null);
+  };
 
   const [expandedCategories, setExpandedCategories] = useState<Record<ToolCategory, boolean>>({
     'vibe-coding': true,
@@ -432,6 +482,30 @@ export function Layout() {
                 </div>
               )}
             </div>
+
+            {/* Offline Indicator */}
+            {isOffline && (
+              <span
+                title="Running offline from local PWA cache"
+                className="inline-flex h-8 items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/10 px-2.5 text-xs font-medium text-amber-700 dark:text-amber-300"
+              >
+                <WifiOff className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Offline</span>
+              </span>
+            )}
+
+            {/* Installable PWA Button (shown when browser supports install) */}
+            {installPrompt && (
+              <button
+                type="button"
+                onClick={handleInstallPwa}
+                title="Install LocalForge as an offline desktop/mobile app"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-2.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/15 dark:text-emerald-400"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span className="hidden md:inline">Install App</span>
+              </button>
+            )}
 
             {/* Theme Toggle */}
             <button

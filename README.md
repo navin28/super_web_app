@@ -12,6 +12,7 @@ A fast, privacy-first, **100% client-side** web application (static SPA) bringin
 - **Lazy-Loaded Plugin Registry:** Every tool is registered in `src/registry/tools.ts` with dynamic `import()` so heavy dependencies and Web Workers load only when that tool is opened.
 - **Non-Blocking UI:** CPU-intensive tasks (BPE tokenization, large code diffs, future DuckDB/PDF parsing) run in dedicated Web Workers (`src/workers/`).
 - **Keyboard-First Navigation:** Global `Cmd+K` / `Ctrl+K` Command Palette with fuzzy search across tool names, categories, keywords, and quick actions.
+- **PWA Offline Support:** Installable standalone desktop/mobile app (`vite-plugin-pwa` + Workbox) that precaches the lean app shell and caches lazy-loaded tool & WASM modules on first use for offline operation.
 
 ---
 
