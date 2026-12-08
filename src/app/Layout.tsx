@@ -43,7 +43,7 @@ export function Layout() {
     'mcp-agents': true,
     'data-docs': true,
     'dev-utils': true,
-    'frontend-media': false,
+    'frontend-media': true,
     foundation: true,
   });
 

@@ -55,8 +55,11 @@ A fast, privacy-first, **100% client-side** web application (static SPA) bringin
 5. **Crypto, Encoding & ID Generator** — Base64 (UTF-8, Base64URL & File Data URI), URL encode/decode, Web Crypto SHA-1/256/384/512, HMAC, file SHA-256 checksums, and bulk UUIDv4, UUIDv7, ULID, and NanoID generation.
 6. **CIDR & Subnet Calculator** — IPv4 range, subnet/wildcard masks, usable host count, 32-bit network/host bit map, IP membership check, and subnet splitting with CSV export.
 
-### Upcoming Phases
-- **Phase 5:** Frontend, UI & Quick Media Tools (UI Snippet Previewer, SVG Optimizer & JSX Converter, Image Compressor & Converter, Color & Contrast Checker)
+### Phase 5: Frontend, UI & Quick Media Tools ✅
+1. **Instant UI Snippet Previewer** — Paste AI-generated HTML/Tailwind or single-file React (JSX/TSX compiled locally with `sucrase`) snippets into a sandboxed `<iframe sandbox="allow-scripts">` with Mobile (375px), Tablet (768px), and Desktop viewports.
+2. **SVG Optimizer & JSX Converter** — Minifies SVGs locally (stripping comments/metadata, rounding coordinates, optional `currentColor`) with live dark/light/checker preview and 1-click React TSX, React JSX, and Vue 3 SFC conversion.
+3. **Image Compressor & Favicon/OG Pack Generator** — Client-side Canvas bulk conversion (WebP/AVIF/JPEG/PNG), resizing, automatic EXIF/GPS stripping, ZIP download, plus a complete Favicon (`.ico`, 16/32/180/192/512px PNGs, `site.webmanifest`) & 1200×630 OG card pack generator.
+4. **Color & Contrast Palette Checker** — Exact HEX/RGB/HSL/OKLCH converter, perceptual OKLCH 50–950 Tailwind `@theme` shade generator, and live WCAG 2.1 AA/AAA contrast checker.
 
 See [zero_backend_developer_super_app_roadmap.md](./zero_backend_developer_super_app_roadmap.md) for the full master blueprint.
 
@@ -67,7 +70,7 @@ See [zero_backend_developer_super_app_roadmap.md](./zero_backend_developer_super
 - **Framework:** React 19 + Vite 6 + TypeScript (strict)
 - **Styling:** Tailwind CSS v4 + `lucide-react`
 - **Routing & State:** React Router (`HashRouter` for static hosting) + Zustand
-- **Lazy / Worker / WASM Engines:** `js-tiktoken/lite`, `diff`, `@xyflow/react`, `js-yaml`, `@duckdb/duckdb-wasm`, `@tanstack/react-table`, `@tanstack/react-virtual`, `pdfjs-dist`, `mammoth`, `turndown`, `smol-toml`, `marked`, `mermaid`, `katex`, `dompurify`
+- **Lazy / Worker / WASM Engines:** `js-tiktoken/lite`, `diff`, `@xyflow/react`, `js-yaml`, `@duckdb/duckdb-wasm`, `@tanstack/react-table`, `@tanstack/react-virtual`, `pdfjs-dist`, `mammoth`, `turndown`, `smol-toml`, `marked`, `mermaid`, `katex`, `dompurify`, `sucrase`, `jszip`
 
 ---
 
@@ -103,7 +106,7 @@ src/
 │   ├── mcp-agents/     # Phase 2 tools
 │   ├── data-docs/      # Phase 3 tools
 │   ├── dev-utils/      # Phase 4 tools
-│   └── frontend-media/ # Phase 5 tools (upcoming)
+│   └── frontend-media/ # Phase 5 tools
 ├── workers/            # Dedicated Web Workers (tokenizer, schemaAudit, diff, logParser, regex)
 └── lib/                # Shared helpers (clipboard, download, entropy, fuzzy)
 ```
