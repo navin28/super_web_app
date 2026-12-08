@@ -40,7 +40,7 @@ export function Layout() {
 
   const [expandedCategories, setExpandedCategories] = useState<Record<ToolCategory, boolean>>({
     'vibe-coding': true,
-    'mcp-agents': false,
+    'mcp-agents': true,
     'data-docs': false,
     'dev-utils': false,
     'frontend-media': false,

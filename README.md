@@ -32,8 +32,15 @@ A fast, privacy-first, **100% client-side** web application (static SPA) bringin
 5. **AI Output & Code Diff Checker** — Web Worker side-by-side and unified line/word-level diff viewer with whitespace toggle and Git `.patch` export.
 6. **Instruction File Builder** — Visual builder, stack presets, and live linter for `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, and `SKILL.md`.
 
+### Phase 2: MCP & Agent Routing Tools ✅
+1. **Universal MCP Config Generator & Merger** — Visual builder, validator, optional local presets, and JSON merger for `mcp.json` across Claude Desktop, Cursor, Windsurf, CLI agents, and VS Code (`stdio`, Streamable HTTP, and SSE).
+2. **MCP Router & Namespace Planner** — Import multiple MCP server `tools/list` payloads to detect tool-name collisions, assign namespace prefixes, classify read-only/write/destructive tools, and export LiteLLM YAML, FastMCP Python, or Gateway JSON routes.
+3. **Tool Schema Token Auditor** — Dedicated Web Worker BPE auditor (`o200k_base`) calculating per-tool token cost per turn, flagging verbose schemas, and generating a compact-rewrite diff view.
+4. **JSON-RPC 2.0 / MCP Trace Inspector** — Parse raw stdio NDJSON or SSE frames into a searchable timeline of `initialize` → `tools/list` → `tools/call` steps with latency bars, wire sizes, and error inspection.
+5. **Direct Localhost MCP Tester** — Connect directly from the browser via `fetch` to `http://localhost:...` or CORS-enabled HTTP MCP endpoints to initialize, list tools, and run live `tools/call` tests, complete with 1-click `supergateway` / `mcp-cors-proxy` snippets.
+6. **Agent Handoff & Workflow Visualizer** — Parse YAML/JSON multi-agent routing specs into an interactive React Flow node-and-edge graph with role styling, node inspector, and Mermaid flowchart export.
+
 ### Upcoming Phases
-- **Phase 2:** MCP & Agent Routing Tools (Universal MCP Config Generator, Router & Namespace Planner, Tool Schema Token Auditor, JSON-RPC Trace Inspector, Direct Localhost MCP Tester, Agent Workflow Visualizer)
 - **Phase 3:** Document, File & Data Converters (PDF/DOCX/HTML to Markdown, DuckDB-WASM CSV/Parquet/JSONL SQL Explorer, Universal Config Converter, Markdown + Mermaid + KaTeX Studio, NDJSON Log Viewer)
 - **Phase 4:** Core Developer & DevOps Utilities (JWT Decoder/Verifier, cURL to Code, Regex Lab, Cron Simulator, Crypto/ID Generator, CIDR Calculator)
 - **Phase 5:** Frontend, UI & Quick Media Tools (UI Snippet Previewer, SVG Optimizer & JSX Converter, Image Compressor & Converter, Color & Contrast Checker)
@@ -47,7 +54,7 @@ See [zero_backend_developer_super_app_roadmap.md](./zero_backend_developer_super
 - **Framework:** React 19 + Vite 6 + TypeScript (strict)
 - **Styling:** Tailwind CSS v4 + `lucide-react`
 - **Routing & State:** React Router (`HashRouter` for static hosting) + Zustand
-- **Lazy / Worker Engines:** `js-tiktoken/lite`, `diff`
+- **Lazy / Worker Engines:** `js-tiktoken/lite`, `diff`, `@xyflow/react`, `js-yaml`
 
 ---
 
@@ -80,11 +87,11 @@ src/
 ├── tools/
 │   ├── foundation/     # Phase 0 UI Primitives & Local Lab
 │   ├── vibe-coding/    # Phase 1 tools
-│   ├── mcp-agents/     # Phase 2 tools (upcoming)
+│   ├── mcp-agents/     # Phase 2 tools
 │   ├── data-docs/      # Phase 3 tools (upcoming)
 │   ├── dev-utils/      # Phase 4 tools (upcoming)
 │   └── frontend-media/ # Phase 5 tools (upcoming)
-├── workers/            # Dedicated Web Workers (tokenizer, diff)
+├── workers/            # Dedicated Web Workers (tokenizer, schemaAudit, diff)
 └── lib/                # Shared helpers (clipboard, download, entropy, fuzzy)
 ```
 
