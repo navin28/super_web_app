@@ -47,8 +47,15 @@ A fast, privacy-first, **100% client-side** web application (static SPA) bringin
 4. **Markdown + Diagram Studio** — Split-pane GitHub-Flavored Markdown editor with live Mermaid diagram rendering, KaTeX math typesetting, DOMPurify sanitization, and 1-click SVG / PNG / PDF export.
 5. **Structured Log / NDJSON Viewer** — Dedicated Web Worker parser for CloudWatch, GCP, Docker, and Pino JSON logs with severity filtering, dot-notation field flattening, stack trace highlighting, and a virtualized log list.
 
+### Phase 4: Core Developer & DevOps Utilities ✅
+1. **JWT Decoder & Verifier** — Decode JOSE headers and payloads, inspect `exp`/`iat`/`nbf` timestamps, and verify HMAC (`HS256`/`HS384`/`HS512`), RSA (`RS*`/`PS*`), and ECDSA (`ES256`/`ES384`) signatures locally via the Web Crypto API.
+2. **cURL to Code Converter** — Convert raw `curl` commands into Python `requests`, JavaScript `fetch`, Go `net/http`, and HTTPie snippets.
+3. **Regex Lab** — Web Worker regex tester with catastrophic-backtracking timeout guard, live match highlighting, capture group inspector, replace preview, and built-in presets (SemVer, IPv4/IPv6, ISO-8601, UUID, Email).
+4. **Cron Expression Simulator** — Plain-English translation + next 20 timezone-aware execution timestamps (UTC, IST, EST/EDT, PST/PDT, London, Berlin, Singapore, Tokyo, Sydney).
+5. **Crypto, Encoding & ID Generator** — Base64 (UTF-8, Base64URL & File Data URI), URL encode/decode, Web Crypto SHA-1/256/384/512, HMAC, file SHA-256 checksums, and bulk UUIDv4, UUIDv7, ULID, and NanoID generation.
+6. **CIDR & Subnet Calculator** — IPv4 range, subnet/wildcard masks, usable host count, 32-bit network/host bit map, IP membership check, and subnet splitting with CSV export.
+
 ### Upcoming Phases
-- **Phase 4:** Core Developer & DevOps Utilities (JWT Decoder/Verifier, cURL to Code, Regex Lab, Cron Simulator, Crypto/ID Generator, CIDR Calculator)
 - **Phase 5:** Frontend, UI & Quick Media Tools (UI Snippet Previewer, SVG Optimizer & JSX Converter, Image Compressor & Converter, Color & Contrast Checker)
 
 See [zero_backend_developer_super_app_roadmap.md](./zero_backend_developer_super_app_roadmap.md) for the full master blueprint.
@@ -95,9 +102,9 @@ src/
 │   ├── vibe-coding/    # Phase 1 tools
 │   ├── mcp-agents/     # Phase 2 tools
 │   ├── data-docs/      # Phase 3 tools
-│   ├── dev-utils/      # Phase 4 tools (upcoming)
+│   ├── dev-utils/      # Phase 4 tools
 │   └── frontend-media/ # Phase 5 tools (upcoming)
-├── workers/            # Dedicated Web Workers (tokenizer, schemaAudit, diff, logParser)
+├── workers/            # Dedicated Web Workers (tokenizer, schemaAudit, diff, logParser, regex)
 └── lib/                # Shared helpers (clipboard, download, entropy, fuzzy)
 ```
 

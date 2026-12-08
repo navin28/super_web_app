@@ -42,7 +42,7 @@ export function Layout() {
     'vibe-coding': true,
     'mcp-agents': true,
     'data-docs': true,
-    'dev-utils': false,
+    'dev-utils': true,
     'frontend-media': false,
     foundation: true,
   });
