@@ -142,7 +142,7 @@ export function PaneCard({
   return (
     <div
       className={cn(
-        'flex h-full min-h-[320px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs dark:border-zinc-800 dark:bg-zinc-900/70',
+        'flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs dark:border-zinc-800 dark:bg-zinc-900/70',
         className
       )}
     >
@@ -222,7 +222,7 @@ export function SplitPaneEditor({
           title={leftTitle}
           subtitle={leftSubtitle}
           actions={leftActions}
-          className={minHeightClass}
+          className={cn('h-full', minHeightClass)}
           footer={
             <>
               <span>{leftLines} lines</span>
@@ -244,7 +244,7 @@ export function SplitPaneEditor({
           title={rightTitle}
           subtitle={rightSubtitle}
           actions={rightActions}
-          className={minHeightClass}
+          className={cn('h-full', minHeightClass)}
           footer={
             rightCustomContent ? undefined : (
               <>

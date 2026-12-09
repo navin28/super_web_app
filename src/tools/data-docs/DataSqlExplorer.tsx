@@ -324,11 +324,12 @@ export default function DataSqlExplorer() {
     }
   };
 
-  // TanStack Table setup
+  // TanStack Table setup (use accessorFn so dotted column names like "id.name" resolve flat keys instead of nested paths)
   const tableColumns = useMemo<LegacyColumnDef<Record<string, unknown>, unknown>[]>(
     () =>
-      (queryResult?.columns ?? []).map((col) => ({
-        accessorKey: col,
+      (queryResult?.columns ?? []).map((col, idx) => ({
+        id: `${idx}:${col}`,
+        accessorFn: (row) => row[col],
         header: col,
         cell: (cellInfo) => {
           const v = cellInfo.getValue();
@@ -439,7 +440,7 @@ export default function DataSqlExplorer() {
           <PaneCard
             title="Mounted Tables"
             subtitle={`${tables.length}`}
-            className="min-h-[480px]"
+            className="h-full min-h-[480px]"
           >
             {tables.length === 0 ? (
               <div className="p-6 text-center text-xs text-slate-400 dark:text-zinc-500">
@@ -500,7 +501,7 @@ export default function DataSqlExplorer() {
           <PaneCard
             title="DuckDB SQL Query"
             subtitle="⌘↵ / Ctrl+Enter to run"
-            className="min-h-[175px]"
+            className="min-h-[165px]"
             actions={
               <button
                 type="button"
@@ -546,7 +547,7 @@ export default function DataSqlExplorer() {
                 ? `${filteredRows.length.toLocaleString()} rows • ${queryResult.columns.length} cols • ${queryResult.durationMs}ms`
                 : 'no results yet'
             }
-            className="min-h-[360px]"
+            className="min-h-[380px]"
             actions={
               queryResult && (
                 <div className="flex flex-wrap items-center gap-1.5">

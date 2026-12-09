@@ -389,7 +389,7 @@ export default function LocalhostMcpTester() {
           <PaneCard
             title="Discovered Tools"
             subtitle={`${tools.length}`}
-            className="min-h-[420px]"
+            className="h-full min-h-[420px]"
           >
             {tools.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center p-6 text-center text-xs text-slate-400 dark:text-zinc-500">

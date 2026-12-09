@@ -280,7 +280,7 @@ export default function RegexLab() {
         <div className="lg:col-span-5">
           <PaneCard
             title={rightTab === 'groups' ? 'Capture Group Inspector' : 'Replace Preview'}
-            className="min-h-[446px]"
+            className="h-full min-h-[446px]"
             actions={
               <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-[11px] dark:border-zinc-700 dark:bg-zinc-950">
                 <button

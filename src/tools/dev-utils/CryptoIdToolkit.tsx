@@ -469,7 +469,7 @@ export default function CryptoIdToolkit() {
             </div>
 
             <div className="lg:col-span-7">
-              <PaneCard title="Web Crypto Digests & HMAC" subtitle="hex encoded" className="min-h-[336px]">
+              <PaneCard title="Web Crypto Digests & HMAC" subtitle="hex encoded" className="h-full min-h-[336px]">
                 <div className="divide-y divide-slate-100 dark:divide-zinc-800/80">
                   {Object.entries(digests).map(([algo, val]) => (
                     <div key={algo} className="space-y-1 p-3.5">
