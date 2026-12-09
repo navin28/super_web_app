@@ -1,8 +1,11 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  Bot,
   Command,
   Cpu,
+  ExternalLink,
   Layers,
   Pin,
   ServerOff,
@@ -10,6 +13,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { SITE_SEO, useDocumentSeo } from '@/registry/seo';
 import { CATEGORIES, CATEGORY_MAP, TOOLS } from '@/registry/tools';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -17,6 +21,28 @@ export function HomeView() {
   const setCommandPaletteOpen = useAppStore((s) => s.setCommandPaletteOpen);
   const pinnedToolIds = useAppStore((s) => s.pinnedToolIds);
   const togglePinnedTool = useAppStore((s) => s.togglePinnedTool);
+
+  const homeJsonLd = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: `${SITE_SEO.name} — ${SITE_SEO.tagline}`,
+      url: `${SITE_SEO.baseUrl}/`,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any (Web Browser / Offline PWA)',
+      isAccessibleForFree: true,
+      description: SITE_SEO.description,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    }),
+    []
+  );
+
+  useDocumentSeo({
+    title: `${SITE_SEO.name} — 28 Free 100% Local Developer, Vibe-Coding & MCP Tools`,
+    description: SITE_SEO.description,
+    canonicalPath: '/',
+    jsonLd: homeJsonLd,
+  });
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
@@ -236,6 +262,51 @@ export function HomeView() {
           })}
         </div>
       </section>
+
+      {/* AI Agent & Machine-Readable Discovery Footer */}
+      <footer className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white/80 px-5 py-4 text-xs text-slate-500 dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:text-zinc-400">
+        <div className="flex items-center gap-2">
+          <Bot className="h-4 w-4 text-emerald-500" />
+          <span>
+            <strong className="text-slate-700 dark:text-zinc-200">Built for Humans &amp; AI Agents:</strong>{' '}
+            Discover all {TOOLS.length} local tools via machine-readable endpoints.
+          </span>
+        </div>
+        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
+          <a
+            href="/llms.txt"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-emerald-600 hover:underline dark:text-emerald-400"
+          >
+            /llms.txt <ExternalLink className="h-3 w-3" />
+          </a>
+          <a
+            href="/llms-full.txt"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-emerald-600 hover:underline dark:text-emerald-400"
+          >
+            /llms-full.txt <ExternalLink className="h-3 w-3" />
+          </a>
+          <a
+            href="/tools.json"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-emerald-600 hover:underline dark:text-emerald-400"
+          >
+            /tools.json <ExternalLink className="h-3 w-3" />
+          </a>
+          <a
+            href="/sitemap.xml"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-slate-500 hover:underline dark:text-zinc-400"
+          >
+            /sitemap.xml <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
+      </footer>
     </div>
   );
 }

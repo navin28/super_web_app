@@ -1,0 +1,535 @@
+{
+  "site": {
+    "name": "LocalForge",
+    "baseUrl": "https://localforge.cc",
+    "repoUrl": "https://github.com/navin28/super_web_app",
+    "tagline": "100% Local Zero-Backend Developer & Vibe-Coder Super-App",
+    "description": "28 fast, privacy-first developer, vibe-coding, MCP routing, DuckDB-WASM SQL, document conversion, and DevOps tools running strictly in browser RAM, Web Workers, and WebAssembly. Zero uploads, offline PWA, MIT open source."
+  },
+  "tools": {
+    "folder-to-prompt": {
+      "seoTitle": "Folder to Prompt Flattener (XML & Markdown) — Free Local Tool | LocalForge",
+      "metaDescription": "Convert any local code repository folder into a single XML or Markdown LLM prompt with ASCII file tree, .gitignore filtering, and per-file token estimates. 100% client-side.",
+      "summary": "Drag and drop a local project directory to automatically ignore node_modules, .git, lockfiles, and binary files, then export a clean XML or Markdown context prompt with a visual file tree and per-file token counts.",
+      "useCases": [
+        "Prepare a full codebase context prompt for Claude, Gemini, or ChatGPT without uploading files to third-party servers",
+        "Generate Repomix-style XML or Markdown bundles with editable .gitignore rules",
+        "Inspect per-file token budgets before pasting source code into an AI coding assistant"
+      ],
+      "inputs": ["Local directory (webkitdirectory / File System Access API)"],
+      "outputs": ["XML prompt (<codebase>)", "Markdown prompt with fenced code blocks"],
+      "faq": [
+        {
+          "q": "Are my source code files uploaded anywhere when flattening a folder?",
+          "a": "No. LocalForge reads your selected folder strictly in local browser memory using webkitdirectory or the File System Access API. Zero bytes leave your device."
+        },
+        {
+          "q": "Which files are ignored automatically?",
+          "a": "By default it skips node_modules, .git, dist, build artifacts, lockfiles, oversized files, and binary assets, and you can customize the .gitignore-style rules live."
+        }
+      ]
+    },
+    "secret-scrubber": {
+      "seoTitle": "Pre-Prompt Secret & PII Scrubber + Re-Hydrate — Local Privacy Tool | LocalForge",
+      "metaDescription": "Redact API keys, AWS/GCP credentials, JWTs, DB URLs, emails, and IPs from .env files and logs before pasting into AI chats, then re-hydrate responses locally in RAM.",
+      "summary": "Scrub sensitive .env files, stack traces, and production logs using regex + Shannon entropy detection into deterministic placeholders (<AWS_KEY_1>, <EMAIL_1>), and restore original values in AI replies using a strictly volatile RAM vault.",
+      "useCases": [
+        "Sanitize .env files, crash logs, and stack traces before sharing with Claude, ChatGPT, or Gemini",
+        "Detect high-entropy API tokens and secrets automatically via Shannon entropy scoring",
+        "Re-hydrate AI-generated fixes with original local credentials without storing secrets on disk"
+      ],
+      "inputs": [".env files", "Application logs", "Stack traces", "JSON configs"],
+      "outputs": ["Redacted prompt-safe text", "Re-hydrated local response"],
+      "faq": [
+        {
+          "q": "Where is the secret mapping vault stored?",
+          "a": "Strictly in volatile browser RAM (React state). It is never written to localStorage, cookies, or any backend server, and can be wiped instantly with one click."
+        },
+        {
+          "q": "What types of secrets and PII are detected?",
+          "a": "OpenAI, Anthropic, AWS, GCP, GitHub, Slack, and Stripe keys, private key blocks, JWTs, database connection URIs, emails, IPv4 addresses, and high-entropy env values."
+        }
+      ]
+    },
+    "token-counter": {
+      "seoTitle": "LLM Token Counter & Context Visualizer (Claude, Gemini, OpenAI) | LocalForge",
+      "metaDescription": "Count exact BPE tokens offline in a Web Worker (o200k_base / cl100k_base), visualize System vs. Tool Schemas vs. User Context, and compare Claude, Gemini, and OpenAI costs.",
+      "summary": "Calculate live BPE token counts off the main thread in a Web Worker, visualize context window share across System Prompt, Tool Schemas, and User Context, and estimate per-request pricing across Claude, Gemini, and OpenAI models.",
+      "useCases": [
+        "Measure exact prompt and MCP tool schema token budgets before calling an LLM API",
+        "Compare input and output request pricing across Claude Sonnet/Opus, Gemini 2.5 Pro/Flash, and GPT-4.1/4o",
+        "Diagnose context bloat across system instructions, tool definitions, and user payloads"
+      ],
+      "inputs": ["System prompt text", "Tool / MCP JSON schemas", "User context text"],
+      "outputs": ["Exact BPE token counts", "Stacked context chart", "Multi-provider USD cost table"],
+      "faq": [
+        {
+          "q": "Does counting tokens freeze the browser on large prompts?",
+          "a": "No. Tokenization runs inside a dedicated Web Worker using js-tiktoken/lite, lazily loading only the selected o200k_base or cl100k_base vocabulary."
+        },
+        {
+          "q": "Are prompts sent to OpenAI or Anthropic to count tokens?",
+          "a": "No. All BPE tokenization and cost calculations happen 100% locally in your browser."
+        }
+      ]
+    },
+    "schema-studio": {
+      "seoTitle": "JSON to JSON Schema, TypeScript, Zod & Pydantic Generator | LocalForge",
+      "metaDescription": "Paste sample JSON to instantly generate strict JSON Schema (Draft 2020-12), TypeScript interfaces, Zod schemas, and Pydantic v2 models offline in your browser.",
+      "summary": "Infer recursive types, nullable unions, optional array-item properties, and string formats (UUID, email, URI, ISO date-time) from sample JSON to generate strict JSON Schema, TypeScript interfaces, Zod schemas, and Pydantic v2 models.",
+      "useCases": [
+        "Generate OpenAI / Gemini / Claude Structured Output strict JSON Schemas from example payloads",
+        "Convert API JSON responses into TypeScript interfaces, Zod validators, or Python Pydantic v2 models",
+        "Toggle strict mode (additionalProperties: false / extra='forbid') and all-required constraints"
+      ],
+      "inputs": ["Sample JSON object or array"],
+      "outputs": ["Strict JSON Schema", "TypeScript interfaces", "Zod schema + inferred type", "Pydantic v2 BaseModel"],
+      "faq": [
+        {
+          "q": "Does this support OpenAI Structured Outputs strict JSON Schema?",
+          "a": "Yes. Enabling Strict Mode sets additionalProperties: false on every object schema and emits clean required property arrays."
+        },
+        {
+          "q": "How are inconsistent objects inside JSON arrays handled?",
+          "a": "The type inferencer merges fields across all elements in an array and marks fields missing in some items as optional."
+        }
+      ]
+    },
+    "code-diff-checker": {
+      "seoTitle": "Local AI Output & Code Diff Checker (Side-by-Side & Unified Patch) | LocalForge",
+      "metaDescription": "Compare LLM code generations and refactors locally in a Web Worker with side-by-side and unified line/word-level diffs and 1-click Git .patch export.",
+      "summary": "Inspect changes between original code and AI refactors with an off-main-thread Web Worker diff engine featuring side-by-side and unified views, inline word-level highlights, whitespace ignore, and unified .patch export.",
+      "useCases": [
+        "Review AI-generated code refactors side-by-side with inline word-level highlighting",
+        "Compare two LLM prompt outputs or configuration files privately without pasting into cloud diff tools",
+        "Export standard Git-compatible unified .patch files locally"
+      ],
+      "inputs": ["Original text or code", "Modified text or AI refactor"],
+      "outputs": ["Side-by-side diff view", "Unified diff view", "Git .patch file"],
+      "faq": [
+        {
+          "q": "Can it handle large multi-thousand-line code diffs smoothly?",
+          "a": "Yes. Line and word-level diffing execute inside a dedicated Web Worker so the main browser UI stays responsive."
+        }
+      ]
+    },
+    "instruction-builder": {
+      "seoTitle": "CLAUDE.md, AGENTS.md, .cursorrules & SKILL.md Builder & Linter | LocalForge",
+      "metaDescription": "Visually build and lint CLAUDE.md, AGENTS.md, .cursorrules, and SKILL.md agent instruction files with stack presets, token-bloat checks, and secret leak detection.",
+      "summary": "Create concise, high-signal AI coding agent instruction files using stack presets (React/Vite, Next.js/Prisma, Python/FastAPI, Rust) and lint existing files for YAML frontmatter, runnable commands, token bloat, and accidental secrets.",
+      "useCases": [
+        "Scaffold CLAUDE.md, AGENTS.md, .cursorrules, or SKILL.md files for new repositories",
+        "Lint existing agent instruction files for missing test/build commands, vague directives, or context bloat",
+        "Validate SKILL.md YAML frontmatter fields required by agent skill loaders"
+      ],
+      "inputs": ["Visual stack builder form or pasted Markdown/YAML instruction file"],
+      "outputs": ["CLAUDE.md", "AGENTS.md", ".cursorrules", "SKILL.md", "Lint score report (0-100)"],
+      "faq": [
+        {
+          "q": "What does the instruction file linter check?",
+          "a": "It checks SKILL.md YAML frontmatter, estimated token budget (flagging files over ~2,500 tokens), runnable build/test/lint commands, negative guardrails, vague filler phrases, and accidental API keys."
+        }
+      ]
+    },
+    "mcp-config-generator": {
+      "seoTitle": "Universal MCP Config Generator & Merger (Claude Desktop, Cursor, Windsurf) | LocalForge",
+      "metaDescription": "Build, validate, and merge mcp.json configurations for Claude Desktop, Cursor, Windsurf, Claude Code CLI, and VS Code supporting stdio, Streamable HTTP, and SSE.",
+      "summary": "Visually compose, validate, and merge Model Context Protocol (MCP) server configurations across Claude Desktop, Cursor, Windsurf, CLI agents, and VS Code for stdio (npx/uvx), Streamable HTTP, and SSE transports.",
+      "useCases": [
+        "Generate valid claude_desktop_config.json, .cursor/mcp.json, or .vscode/mcp.json without syntax errors",
+        "Merge two existing mcp.json files with configurable duplicate server conflict policies",
+        "Detect hardcoded API secrets in env blocks and replace them with environment variable placeholders"
+      ],
+      "inputs": ["Visual MCP server form or existing mcp.json files"],
+      "outputs": ["Client-specific mcp.json / claude_desktop_config.json"],
+      "faq": [
+        {
+          "q": "Which MCP clients and transports are supported?",
+          "a": "Claude Desktop, Cursor, Windsurf, Claude Code / CLI, and VS Code, across stdio (npx/uvx/node/python/docker), Streamable HTTP, and SSE servers."
+        }
+      ]
+    },
+    "mcp-router-planner": {
+      "seoTitle": "MCP Router & Namespace Collision Planner (LiteLLM & FastMCP) | LocalForge",
+      "metaDescription": "Import multiple MCP server tools/list payloads to detect tool-name collisions, assign namespace prefixes, tag destructive tools, and export LiteLLM or FastMCP configs.",
+      "summary": "Combine tool lists from multiple MCP servers, detect colliding tool names automatically, apply namespace prefixes in one click, classify read-only vs. destructive tools, and export LiteLLM YAML, FastMCP Python, or Gateway JSON routing configs.",
+      "useCases": [
+        "Detect and resolve tool-name collisions when connecting GitHub, Linear, Postgres, and Slack MCP servers together",
+        "Tag destructive tools to enforce human approval policies in MCP gateways",
+        "Export routing configurations for LiteLLM, FastMCP, or custom local MCP proxies"
+      ],
+      "inputs": ["Multiple MCP server tools/list JSON payloads"],
+      "outputs": ["LiteLLM YAML router config", "FastMCP Python gateway", "Gateway JSON route table"],
+      "faq": [
+        {
+          "q": "How are read-only and destructive MCP tools classified?",
+          "a": "It reads MCP tool annotations (readOnlyHint / destructiveHint) first and falls back to verb heuristics, and you can override any tool's tag with a click."
+        }
+      ]
+    },
+    "schema-token-auditor": {
+      "seoTitle": "MCP Tool Schema Token Auditor & Compact-Rewrite Diff | LocalForge",
+      "metaDescription": "Audit MCP tools/list JSON payloads in a Web Worker for per-tool BPE token bloat, estimate 10-turn context overhead, and generate a compact-rewrite diff.",
+      "summary": "Paste an MCP tools/list JSON payload to measure exact per-tool BPE token cost per turn, flag verbose descriptions and wide schemas, and inspect an automated compact-rewrite diff that trims redundant documentation overhead.",
+      "useCases": [
+        "Find which MCP server tools are burning the most context tokens on every turn",
+        "Automatically trim boilerplate filler and redundant schema descriptions to cut LLM costs",
+        "Review exact before/after JSON diffs before deploying compacted tool definitions"
+      ],
+      "inputs": ["MCP tools/list JSON-RPC response or tools array"],
+      "outputs": ["Per-tool BPE token audit", "Compacted tools JSON", "Before/after diff view"],
+      "faq": [
+        {
+          "q": "Why do MCP tool schemas affect LLM costs so much?",
+          "a": "Every registered tool's name, description, and JSON inputSchema are resent in the prompt on every turn, so trimming 150 tokens across a 10-turn session saves 1,500 tokens per conversation."
+        }
+      ]
+    },
+    "mcp-trace-inspector": {
+      "seoTitle": "JSON-RPC 2.0 & MCP Trace Inspector (stdio & SSE Logs) | LocalForge",
+      "metaDescription": "Paste raw MCP stdio NDJSON or SSE logs to visualize initialize, tools/list, and tools/call timelines with request/response latency, wire byte sizes, and RPC error codes.",
+      "summary": "Debug Model Context Protocol sessions locally by parsing raw stdio JSON lines or SSE event streams into a paired request/response timeline showing method names, latency bars, byte sizes, and JSON-RPC error codes.",
+      "useCases": [
+        "Debug failing MCP initialize handshakes, tools/list calls, and -32602 parameter errors",
+        "Measure per-tool round-trip latency and wire payload sizes from timestamped logs",
+        "Filter MCP traces by errors or tools/call invocations and export clean JSON summaries"
+      ],
+      "inputs": ["Raw stdio NDJSON logs", "Timestamped client/server logs", "SSE data: event streams"],
+      "outputs": ["Interactive MCP call timeline", "Formatted request/response inspector", "JSON summary"],
+      "faq": [
+        {
+          "q": "Which MCP log formats can be pasted?",
+          "a": "Plain NDJSON lines, timestamp-prefixed logs (e.g. ISO-8601 [CLIENT->SERVER] {...}), and Server-Sent Events (event: message / data: {...})."
+        }
+      ]
+    },
+    "localhost-mcp-tester": {
+      "seoTitle": "Direct Localhost MCP Tester (Browser JSON-RPC Client) | LocalForge",
+      "metaDescription": "Connect directly from your browser via fetch to http://localhost or CORS-enabled HTTP MCP servers to initialize, list tools, and execute live tools/call tests.",
+      "summary": "Test local Streamable HTTP or CORS-enabled remote MCP endpoints directly from the browser: run initialize handshakes with Mcp-Session-Id tracking, discover tools, execute live tools/call requests, and copy 1-click stdio CORS bridge commands.",
+      "useCases": [
+        "Verify a local FastMCP or Express MCP server on localhost without installing a desktop client",
+        "Inspect live JSON-RPC request/response frames and session headers",
+        "Bridge local stdio MCP servers to CORS-enabled HTTP using copyable supergateway commands"
+      ],
+      "inputs": ["Localhost or CORS-enabled HTTP MCP endpoint URL", "Optional RAM-only headers", "Tool arguments JSON"],
+      "outputs": ["Discovered tools list", "Live tools/call JSON response", "Wire traffic log"],
+      "faq": [
+        {
+          "q": "Can a browser connect directly to a local stdio MCP server?",
+          "a": "Browsers cannot spawn local shell processes directly, so this tool includes 1-click supergateway and mcp-cors-proxy commands to bridge stdio servers over localhost HTTP with CORS."
+        }
+      ]
+    },
+    "agent-workflow-visualizer": {
+      "seoTitle": "Multi-Agent Handoff & Workflow Visualizer (React Flow & Mermaid) | LocalForge",
+      "metaDescription": "Paste a YAML or JSON multi-agent routing spec to render an interactive React Flow node-and-edge graph with role badges, node inspector, and Mermaid flowchart export.",
+      "summary": "Turn YAML or JSON multi-agent routing specifications into an interactive left-to-right React Flow graph with color-coded Router, Agent, MCP Tool, Human Gate, and Terminal nodes plus 1-click Mermaid .mmd export.",
+      "useCases": [
+        "Visualize multi-agent swarms, triage routers, and human-in-the-loop approval gates",
+        "Document agent handoffs and tool ownership interactively during architecture reviews",
+        "Export clean Mermaid flowchart LR diagrams for READMEs and design docs"
+      ],
+      "inputs": ["YAML or JSON agent routing specification"],
+      "outputs": ["Interactive React Flow graph", "Mermaid .mmd flowchart"],
+      "faq": [
+        {
+          "q": "Does it automatically lay out nodes without manual coordinates?",
+          "a": "Yes. A built-in layered BFS layout arranges nodes cleanly left-to-right from the entry agent, while still honoring custom x/y positions if provided."
+        }
+      ]
+    },
+    "doc-to-markdown": {
+      "seoTitle": "PDF, DOCX & HTML to Clean Markdown Converter (100% Local) | LocalForge",
+      "metaDescription": "Convert local PDF, Word (.docx), and HTML files into clean, LLM-ready GitHub-Flavored Markdown with preserved headings and tables using PDF.js, Mammoth, and Turndown.",
+      "summary": "Extract clean, structured Markdown from local PDF, DOCX, and HTML documents entirely in browser memory using a local PDF.js Worker, Mammoth browser converter, and Turndown GFM table rules — zero file uploads.",
+      "useCases": [
+        "Convert confidential PDFs or Word docs into clean Markdown for LLM context without uploading to online converters",
+        "Preserve HTML and DOCX tables as clean GitHub-Flavored Markdown pipe tables",
+        "Estimate LLM token counts for extracted documents immediately"
+      ],
+      "inputs": [".pdf files", ".docx Word documents", ".html files or raw HTML markup"],
+      "outputs": ["Clean GitHub-Flavored Markdown (.md)"],
+      "faq": [
+        {
+          "q": "Are my PDF or Word files sent to a server for conversion?",
+          "a": "Never. PDF.js runs in a local bundled Web Worker and Mammoth + Turndown execute strictly in browser RAM."
+        }
+      ]
+    },
+    "data-sql-explorer": {
+      "seoTitle": "CSV, Parquet & JSONL SQL Explorer (Local DuckDB-WASM) | LocalForge",
+      "metaDescription": "Drop 100MB+ CSV, TSV, Parquet, or JSONL files and run full DuckDB SQL queries (SELECT, GROUP BY, multi-file JOIN) locally in your browser with virtualized grid & CSV/JSON export.",
+      "summary": "Mount multiple local CSV, TSV, Parquet, or JSONL files directly into an in-browser DuckDB-WASM engine via streaming FileReader handles, run full analytical SQL queries including cross-file JOINs, browse results in a virtualized grid, and export filtered CSV or JSON.",
+      "useCases": [
+        "Query 100MB+ CSV, Parquet, or JSONL exports with full SQL without uploading sensitive datasets",
+        "JOIN multiple dropped CSV and Parquet files together right in the browser",
+        "Filter, sort, and export analytical query results as clean CSV or JSON"
+      ],
+      "inputs": ["CSV", "TSV", "Apache Parquet", "JSONL / NDJSON files"],
+      "outputs": ["Virtualized SQL results table", "Filtered CSV export", "Filtered JSON export"],
+      "faq": [
+        {
+          "q": "How does DuckDB-WASM handle 100MB+ files without crashing the browser?",
+          "a": "Files are registered with DuckDB's BROWSER_FILEREADER handle inside a Web Worker so DuckDB streams chunks directly instead of copying the entire file into JavaScript strings."
+        },
+        {
+          "q": "Does DuckDB-WASM download binaries from external CDNs?",
+          "a": "No. The WASM and worker assets are bundled locally with LocalForge and cached by the PWA Service Worker."
+        }
+      ]
+    },
+    "config-converter": {
+      "seoTitle": "Universal Config Converter (JSON, YAML, TOML, XML, .env) + JSONPath/JQ | LocalForge",
+      "metaDescription": "Instantly convert between JSON, YAML, TOML, XML, and .env locally with live syntax validation and JSONPath / JQ-style filtering.",
+      "summary": "Bidirectionally convert and validate configuration files across JSON, YAML, TOML, XML, and .env formats in real time, with built-in JSONPath and JQ-style path queries ($.workers[*].name, ..port).",
+      "useCases": [
+        "Convert Kubernetes YAML, Cargo/pyproject TOML, XML, JSON, and .env files bidirectionally",
+        "Extract nested config fields using JSONPath or JQ-style queries locally",
+        "Flatten nested YAML/JSON settings into uppercase .env variables"
+      ],
+      "inputs": ["JSON", "YAML", "TOML", "XML", ".env"],
+      "outputs": ["JSON", "YAML", "TOML", "XML", ".env"],
+      "faq": [
+        {
+          "q": "What query syntax is supported in the filter box?",
+          "a": "Both JSONPath ($.services.api.port, $.workers[*].name, $..enabled) and JQ-style shorthand (.server.port, .workers[].name, ..enabled)."
+        }
+      ]
+    },
+    "markdown-diagram-studio": {
+      "seoTitle": "Markdown + Mermaid Diagram + KaTeX Math Studio (PNG/SVG/PDF Export) | LocalForge",
+      "metaDescription": "Split-pane GitHub-Flavored Markdown editor with live Mermaid diagram rendering, KaTeX LaTeX math typesetting, and 1-click SVG, 2x PNG, and PDF export offline.",
+      "summary": "Author technical docs with live split-pane GitHub-Flavored Markdown preview, theme-synced Mermaid diagrams, KaTeX inline and display math, DOMPurify sanitization, and 1-click SVG, high-DPI PNG, Print/PDF, and Markdown export.",
+      "useCases": [
+        "Draft architecture RFCs combining Markdown tables, Mermaid flowcharts/sequence diagrams, and KaTeX equations",
+        "Export crisp vector SVGs or 2x PNGs of Mermaid diagrams completely offline",
+        "Print clean vector PDF documentation directly from the browser"
+      ],
+      "inputs": ["GitHub-Flavored Markdown with Mermaid blocks and KaTeX math"],
+      "outputs": ["Live preview", "Diagram SVG", "2x PNG image", "Vector Print/PDF", ".md file"],
+      "faq": [
+        {
+          "q": "Does Mermaid and KaTeX rendering work offline?",
+          "a": "Yes. Both Mermaid and KaTeX (including KaTeX fonts/CSS) are bundled locally and cached by the PWA Service Worker."
+        }
+      ]
+    },
+    "structured-log-viewer": {
+      "seoTitle": "Structured Log & NDJSON Viewer (CloudWatch, GCP, Docker, Pino) | LocalForge",
+      "metaDescription": "Parse CloudWatch, GCP Cloud Logging, Docker, and Pino JSON logs in a Web Worker to flatten nested fields, filter by severity, and highlight stack traces in a virtualized list.",
+      "summary": "Drop or paste structured NDJSON logs to parse off the main thread in a Web Worker, filter by severity (FATAL/ERROR/WARN/INFO/DEBUG) or dot-notation field values, highlight stack traces, and export filtered NDJSON.",
+      "useCases": [
+        "Inspect AWS CloudWatch, GCP Cloud Logging, Docker, or Pino JSON logs without uploading production logs",
+        "Flatten deeply nested JSON log attributes into clickable dot-notation filter pills",
+        "Highlight JavaScript/Python stack traces and export filtered error subsets"
+      ],
+      "inputs": ["NDJSON / JSONL / CloudWatch / GCP / Docker / Pino log files or pasted text"],
+      "outputs": ["Virtualized searchable log stream", "Flattened field inspector", "Filtered .ndjson export"],
+      "faq": [
+        {
+          "q": "Which structured log schemas are automatically normalized?",
+          "a": "AWS CloudWatch, GCP Cloud Logging (receiveTimestamp/jsonPayload/textPayload), Docker JSON driver, Pino numeric levels (10–60), Winston, and standard NDJSON."
+        }
+      ]
+    },
+    "jwt-decoder": {
+      "seoTitle": "Local JWT Decoder & Signature Verifier (HMAC, RSA, ECDSA) | LocalForge",
+      "metaDescription": "Decode JWT headers and claims, inspect exp/iat/nbf timestamps, and verify HS256/RS256/ES256 signatures 100% locally via the browser Web Crypto API.",
+      "summary": "Decode Base64URL JOSE headers and payload claims, check expiration and not-before timestamps with live countdowns, and cryptographically verify HMAC, RSA, and ECDSA signatures strictly inside your browser using Web Crypto API.",
+      "useCases": [
+        "Inspect production JWT tokens and auth claims safely without pasting tokens into external websites",
+        "Verify HS256/HS384/HS512 secrets or RS256/PS256/ES256 PEM/JWK public keys locally",
+        "Check exact exp, iat, and nbf UTC timestamps and relative expiration status"
+      ],
+      "inputs": ["Encoded JWT (with optional Bearer prefix)", "HMAC secret or PEM/JWK public key"],
+      "outputs": ["Decoded Header & Payload JSON", "Timestamp validity badges", "Web Crypto signature verification result"],
+      "faq": [
+        {
+          "q": "Is it safe to paste a real JWT or HMAC secret here?",
+          "a": "Yes. Decoding and Web Crypto signature verification run strictly in local browser RAM with zero network requests and zero localStorage persistence."
+        }
+      ]
+    },
+    "curl-converter": {
+      "seoTitle": "cURL to Python requests, JS fetch, Go net/http & HTTPie Converter | LocalForge",
+      "metaDescription": "Convert raw cURL commands copied from Chrome DevTools or API docs into idiomatic Python requests, JavaScript fetch, Go net/http, and HTTPie code locally.",
+      "summary": "Parse shell-quoted cURL commands including headers, query parameters, JSON/form payloads, Basic auth, and multiline continuations into clean Python requests, JavaScript fetch, Go net/http, and HTTPie snippets.",
+      "useCases": [
+        "Turn Chrome DevTools 'Copy as cURL' requests into runnable Python, JavaScript, or Go code",
+        "Convert API documentation cURL examples with auth headers privately offline",
+        "Export generated request scripts directly as .py, .js, .go, or .sh files"
+      ],
+      "inputs": ["Raw cURL command string"],
+      "outputs": ["Python requests code", "JavaScript fetch code", "Go net/http code", "HTTPie command"],
+      "faq": [
+        {
+          "q": "Does it support multiline cURL commands with backslash continuations?",
+          "a": "Yes. The shell-aware tokenizer handles single/double quotes, escaped characters, backslash line continuations, --json, --data-urlencode, and Basic auth."
+        }
+      ]
+    },
+    "regex-lab": {
+      "seoTitle": "Regex Lab & Capture Group Tester (Web Worker + ReDoS Guard) | LocalForge",
+      "metaDescription": "Test regular expressions safely inside a Web Worker with catastrophic-backtracking timeout protection, live match highlighting, capture group inspector, replace preview, and presets.",
+      "summary": "Evaluate regular expressions off the main thread in a Web Worker with a 1.5s ReDoS timeout guard, alternating match highlighting, numbered and named capture group inspection, live replace preview, and built-in presets (SemVer, IPv4/IPv6, ISO-8601, UUID, Email).",
+      "useCases": [
+        "Test complex regexes with named capture groups on large log text without freezing your tab",
+        "Preview regex find-and-replace templates ($1, $<name>) interactively",
+        "Grab battle-tested presets for SemVer, IPv4, IPv6, ISO-8601 dates, and UUIDs"
+      ],
+      "inputs": ["Regular expression pattern & flags (g, i, m, s, u)", "Test string", "Optional replacement template"],
+      "outputs": ["Highlighted matches", "Capture group inspector", "Replaced text preview"],
+      "faq": [
+        {
+          "q": "What happens if I write a regex with catastrophic backtracking?",
+          "a": "Execution runs inside a dedicated Web Worker; if it exceeds 1.5 seconds, the worker is terminated and restarted cleanly without freezing the UI."
+        }
+      ]
+    },
+    "cron-simulator": {
+      "seoTitle": "Cron Expression Simulator & Timezone Schedule Translator | LocalForge",
+      "metaDescription": "Translate 5-field cron expressions and aliases into plain English and preview the next 20 execution timestamps across UTC, IST, EST, PST, London, Tokyo, and more.",
+      "summary": "Decode standard 5-field cron expressions and aliases (@hourly, @daily, @weekly, @monthly) into clear plain English, inspect each field visually, and simulate the next 20 scheduled runs across selectable IANA timezones.",
+      "useCases": [
+        "Verify GitHub Actions, Kubernetes CronJob, and Linux crontab schedules before deploying",
+        "Compare upcoming cron run times in UTC alongside IST, EST/EDT, PST/PDT, or JST",
+        "Copy the next 20 scheduled timestamps for deployment checklists or incident reviews"
+      ],
+      "inputs": ["5-field cron expression or alias (@daily, @hourly, etc.)", "Target timezone"],
+      "outputs": ["Plain-English translation", "Next 20 timezone-aware execution timestamps"],
+      "faq": [
+        {
+          "q": "Does the simulator handle day-of-week and month names?",
+          "a": "Yes. It supports MON–SUN, JAN–DEC, step ranges (*/15, 9-17), comma lists, Sunday as both 0 and 7, and standard aliases like @daily and @weekly."
+        }
+      ]
+    },
+    "crypto-id-toolkit": {
+      "seoTitle": "Base64, URL Codec, SHA-256/HMAC & Bulk UUIDv7 / ULID / NanoID Generator | LocalForge",
+      "metaDescription": "Encode/decode Base64 (text & file Data URI) and URLs, compute Web Crypto SHA-256/512/HMAC & file checksums, and bulk-generate UUIDv4, UUIDv7, ULID, and NanoID locally.",
+      "summary": "All-in-one local encoding, Web Crypto hashing, and CSPRNG bulk ID generator supporting UTF-8 Base64/Base64URL, file-to-Data-URI, SHA-1/256/384/512, HMAC, local file SHA-256 checksums, and up to 500 UUIDv4, RFC 9562 UUIDv7, ULID, or NanoID identifiers.",
+      "useCases": [
+        "Generate time-ordered UUIDv7 or ULID database keys in bulk using Web Crypto CSPRNG",
+        "Verify downloaded file integrity with local Web Crypto SHA-256 checksums",
+        "Encode UTF-8 text or small images into Base64 / Base64URL / Data URIs offline"
+      ],
+      "inputs": ["Plain text or local files", "Optional HMAC secret", "ID type & batch count"],
+      "outputs": ["Base64 / URL encoded strings", "Hex SHA/HMAC digests", "Bulk UUIDv4/v7, ULID, NanoID lists"],
+      "faq": [
+        {
+          "q": "Are generated UUIDv7, ULID, and NanoID values cryptographically random?",
+          "a": "Yes. Every random bit is sourced from window.crypto.getRandomValues (CSPRNG), with 48-bit millisecond timestamps for RFC 9562 UUIDv7 and Crockford Base32 ULIDs."
+        }
+      ]
+    },
+    "cidr-calculator": {
+      "seoTitle": "IPv4 CIDR & Subnet Calculator + Subnet Splitter | LocalForge",
+      "metaDescription": "Calculate IPv4 network range, subnet and wildcard masks, usable host count, 32-bit binary prefix map, IP membership tests, and split VPC CIDR blocks into subnets with CSV export.",
+      "summary": "Compute canonical IPv4 network/broadcast addresses, netmask, wildcard mask, usable host ranges (including RFC 3021 /31 and /32), visualize network vs. host bits in a 32-bit binary map, test IP membership, and split subnets with CSV export.",
+      "useCases": [
+        "Plan AWS VPC, GCP, or Kubernetes pod/service CIDR blocks and subnet splits",
+        "Quickly verify whether an IPv4 address belongs to a given firewall CIDR rule",
+        "Export split subnet tables directly to CSV for infrastructure documentation"
+      ],
+      "inputs": ["IPv4 CIDR block (e.g. 10.24.0.0/20)", "Optional test IPv4 address", "Target split prefix"],
+      "outputs": ["Network/broadcast/mask details", "32-bit binary map", "Split subnet table & CSV"],
+      "faq": [
+        {
+          "q": "Does the calculator handle /31 point-to-point links and /32 host routes?",
+          "a": "Yes. /31 follows RFC 3021 (2 usable hosts) and /32 reports 1 usable host."
+        }
+      ]
+    },
+    "ui-snippet-previewer": {
+      "seoTitle": "Instant HTML/Tailwind & Single-File React Snippet Previewer | LocalForge",
+      "metaDescription": "Preview AI-generated HTML/Tailwind or single-file React (JSX/TSX) UI snippets offline inside a sandboxed iframe with Mobile, Tablet, and Desktop viewport toggles.",
+      "summary": "Paste AI-generated HTML/Tailwind or single-file React JSX/TSX components to compile locally with Sucrase and render interactively inside a sandboxed iframe with Mobile (375px), Tablet (768px), and Desktop viewport controls.",
+      "useCases": [
+        "Preview Claude, ChatGPT, or Gemini generated HTML/Tailwind or React UI components instantly offline",
+        "Inspect responsive mobile, tablet, and desktop layouts inside a sandboxed iframe",
+        "Catch JSX/TSX compile or runtime errors immediately before copying code into your project"
+      ],
+      "inputs": ["HTML + Tailwind CSS markup", "Single-file React JSX/TSX component"],
+      "outputs": ["Sandboxed interactive iframe preview", "Exportable .html or .tsx file"],
+      "faq": [
+        {
+          "q": "How does React JSX compilation work without calling an external CDN?",
+          "a": "JSX/TSX is compiled locally in your browser with Sucrase and mounted with a lightweight inline hooks runtime inside a sandboxed iframe using local Tailwind styles."
+        }
+      ]
+    },
+    "svg-optimizer": {
+      "seoTitle": "Local SVG Optimizer & React TSX / JSX / Vue 3 Converter | LocalForge",
+      "metaDescription": "Minify SVGs locally by stripping comments and metadata, rounding path decimals, previewing on dark/light/checker backdrops, and converting to clean React TSX, JSX, or Vue 3 SFC.",
+      "summary": "Drop or paste raw SVGs exported from Figma or Illustrator to strip comments, editor metadata, and redundant decimals, inspect on checker/dark/light backgrounds, and emit clean React TSX, React JSX, or Vue 3 components.",
+      "useCases": [
+        "Convert Figma or Illustrator SVG exports into typed React TSX icon components with {...props}",
+        "Replace hardcoded strokes/fills with currentColor and make viewBox responsive",
+        "Minify SVG byte size privately without uploading brand assets"
+      ],
+      "inputs": ["Raw .svg file or pasted SVG markup"],
+      "outputs": ["Minified SVG", "React TSX component", "React JSX component", "Vue 3 SFC"],
+      "faq": [
+        {
+          "q": "Does it convert hyphenated SVG attributes to React camelCase?",
+          "a": "Yes. Attributes like stroke-width, fill-rule, clip-path, class, and inline styles are converted to React-compatible JSX props automatically."
+        }
+      ]
+    },
+    "image-compressor": {
+      "seoTitle": "Local Image Compressor (WebP/AVIF), EXIF Stripper & Favicon/OG Pack | LocalForge",
+      "metaDescription": "Bulk convert PNG/JPG to WebP or AVIF, resize, strip EXIF/GPS metadata via local HTML5 Canvas, and generate complete Favicon (.ico + PWA PNGs) & 1200x630 OG packs as ZIP.",
+      "summary": "Compress and convert multiple images locally via HTML5 Canvas with automatic EXIF/GPS metadata removal, optional max-width resizing, bulk ZIP download, and a 1-click Favicon (.ico + 16/32/180/192/512px PNGs + site.webmanifest) & 1200×630 Open Graph card generator.",
+      "useCases": [
+        "Bulk convert PNG/JPG photos to WebP or AVIF locally while automatically stripping EXIF/GPS metadata",
+        "Generate a complete production favicon.ico, Apple Touch icon, PWA icons, and OG social image in one ZIP",
+        "Resize large screenshots for web performance without uploading private images"
+      ],
+      "inputs": ["PNG, JPEG, WebP, GIF, or SVG images"],
+      "outputs": ["Compressed WebP/AVIF/JPEG/PNG", "Bulk .zip archive", "Favicon + OG Pack .zip"],
+      "faq": [
+        {
+          "q": "How is EXIF and GPS metadata stripped?",
+          "a": "Decoding images via createImageBitmap and re-encoding through a clean HTML5 Canvas drops all EXIF, GPS location, and camera metadata headers automatically."
+        }
+      ]
+    },
+    "color-palette-checker": {
+      "seoTitle": "HEX/RGB/HSL/OKLCH Converter, Tailwind Shade Generator & WCAG Checker | LocalForge",
+      "metaDescription": "Convert colors between HEX, RGB, HSL, and OKLCH, generate perceptual 50–950 Tailwind @theme shade scales, and verify WCAG 2.1 AA/AAA contrast ratios locally.",
+      "summary": "Convert colors accurately across HEX, RGB, HSL, and OKLCH color spaces, generate perceptual 11-step (50–950) Tailwind v4 @theme CSS palettes, and test foreground/background accessibility against WCAG 2.1 AA and AAA thresholds.",
+      "useCases": [
+        "Generate balanced 50–950 Tailwind CSS v4 @theme color scales from any brand HEX color in OKLCH space",
+        "Verify text and UI component contrast ratios for WCAG 2.1 AA and AAA compliance",
+        "Convert design system tokens between HEX, RGB, HSL, and CSS oklch() syntax"
+      ],
+      "inputs": ["Brand HEX color", "Foreground & background colors"],
+      "outputs": ["HEX/RGB/HSL/OKLCH values", "Tailwind @theme CSS palette", "WCAG 2.1 AA/AAA report"],
+      "faq": [
+        {
+          "q": "Why generate Tailwind shades in OKLCH instead of HSL?",
+          "a": "OKLCH is perceptually uniform, so lightness steps from 50 to 950 keep consistent visual contrast across hues without muddy yellows or overly dark blues."
+        }
+      ]
+    },
+    "primitives-lab": {
+      "seoTitle": "UI Primitives & Local Runtime Sandbox | LocalForge",
+      "metaDescription": "Interactive sandbox showcasing LocalForge's core client-side UI primitives: File/Folder Dropzone, Split-Pane Editor, Copy Toast, Local Export, and Shannon Entropy.",
+      "summary": "Inspect and test LocalForge's foundational local UI primitives including single/folder Dropzone, resizable Split-Pane Editor, live Shannon entropy scoring, clipboard copy with toast notifications, and in-memory file export.",
+      "useCases": [
+        "Test local file & folder drag-and-drop handling in browser RAM",
+        "Inspect Shannon entropy scores on text tokens locally",
+        "Explore LocalForge's zero-backend UI architecture"
+      ],
+      "inputs": ["Plain text, JSON, or dropped local files/folders"],
+      "outputs": ["Live local analysis & entropy score", "Exported text file"],
+      "faq": [
+        {
+          "q": "Does this sandbox persist anything I type or drop?",
+          "a": "No. Everything stays strictly in volatile RAM and disappears on refresh."
+        }
+      ]
+    }
+  }
+}

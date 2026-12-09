@@ -53,7 +53,16 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
-        navigateFallbackDenylist: [/^\/sw\.js$/, /^\/workbox-.*\.js$/, /^\/manifest\.webmanifest$/],
+        navigateFallbackDenylist: [
+          /^\/sw\.js$/,
+          /^\/workbox-.*\.js$/,
+          /^\/manifest\.webmanifest$/,
+          /^\/robots\.txt$/,
+          /^\/sitemap\.xml$/,
+          /^\/llms\.txt$/,
+          /^\/llms-full\.txt$/,
+          /^\/tools\.json$/,
+        ],
         runtimeCaching: [
           {
             urlPattern: ({ url }) =>

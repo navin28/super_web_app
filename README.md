@@ -72,7 +72,8 @@ See [zero_backend_developer_super_app_roadmap.md](./zero_backend_developer_super
 
 - **Framework:** React 19 + Vite 6 + TypeScript (strict)
 - **Styling:** Tailwind CSS v4 + `lucide-react`
-- **Routing & State:** React Router (`HashRouter` for static hosting) + Zustand
+- **Routing & State:** React Router (`BrowserRouter` with pre-rendered per-tool static HTML + legacy `/#/` redirect) + Zustand
+- **SEO & AI Discovery:** Build-time pre-rendered tool pages (`/tool/<id>`), JSON-LD (`SoftwareApplication` + `FAQPage` + `BreadcrumbList`), `sitemap.xml`, `robots.txt`, `/llms.txt`, `/llms-full.txt`, and `/tools.json`
 - **Lazy / Worker / WASM Engines:** `js-tiktoken/lite`, `diff`, `@xyflow/react`, `js-yaml`, `@duckdb/duckdb-wasm`, `@tanstack/react-table`, `@tanstack/react-virtual`, `pdfjs-dist`, `mammoth`, `turndown`, `smol-toml`, `marked`, `mermaid`, `katex`, `dompurify`, `sucrase`, `jszip`
 
 ---

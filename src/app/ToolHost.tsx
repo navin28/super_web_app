@@ -10,8 +10,18 @@ import {
   type ReactNode,
 } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { AlertTriangle, ArrowLeft, Cpu, Pin, PinOff, RefreshCw } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  CheckCircle2,
+  Cpu,
+  HelpCircle,
+  Pin,
+  PinOff,
+  RefreshCw,
+} from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { SITE_SEO, getToolSeo, useDocumentSeo } from '@/registry/seo';
 import { CATEGORY_MAP, getToolById } from '@/registry/tools';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -116,6 +126,66 @@ export function ToolHost() {
   const recordRecentTool = useAppStore((s) => s.recordRecentTool);
 
   const tool = toolId ? getToolById(toolId) : undefined;
+  const seo = tool ? getToolSeo(tool.id) : undefined;
+  const categoryForSeo = tool ? CATEGORY_MAP[tool.category] : undefined;
+
+  const toolJsonLd = useMemo(() => {
+    if (!tool) return undefined;
+    const toolUrl = `${SITE_SEO.baseUrl}/tool/${tool.id}`;
+    const graph: Array<Record<string, unknown>> = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: tool.name,
+        url: toolUrl,
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Any (Web Browser / Offline PWA)',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        description: seo?.metaDescription ?? tool.description,
+        featureList: seo?.useCases ?? [],
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_SEO.name,
+          url: SITE_SEO.baseUrl,
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'LocalForge', item: `${SITE_SEO.baseUrl}/` },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: categoryForSeo?.label ?? tool.category,
+            item: `${SITE_SEO.baseUrl}/`,
+          },
+          { '@type': 'ListItem', position: 3, name: tool.name, item: toolUrl },
+        ],
+      },
+    ];
+
+    if (seo?.faq && seo.faq.length > 0) {
+      graph.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: seo.faq.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      });
+    }
+    return graph;
+  }, [tool, seo, categoryForSeo]);
+
+  useDocumentSeo({
+    title: seo?.seoTitle ?? (tool ? `${tool.name} — Free Local Tool | LocalForge` : 'Tool Not Found | LocalForge'),
+    description: seo?.metaDescription ?? tool?.description ?? SITE_SEO.description,
+    canonicalPath: tool ? `/tool/${tool.id}` : '/',
+    jsonLd: toolJsonLd,
+  });
 
   useEffect(() => {
     if (tool) {
@@ -213,6 +283,63 @@ export function ToolHost() {
           <LazyTool />
         </Suspense>
       </ToolErrorBoundary>
+
+      {/* Crawl-friendly & User-helpful About / Use Cases / FAQ Section */}
+      {seo && (
+        <section
+          aria-label={`About ${tool.name}`}
+          className="mt-4 rounded-2xl border border-slate-200/90 bg-white/80 p-5 dark:border-zinc-800/80 dark:bg-zinc-900/50"
+        >
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="space-y-3 lg:col-span-6">
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
+                About {tool.name}
+              </h2>
+              <p className="text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
+                {seo.summary}
+              </p>
+
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                  Common Use Cases
+                </h3>
+                <ul className="mt-2 space-y-1.5 text-xs text-slate-600 dark:text-zinc-300">
+                  {seo.useCases.map((uc) => (
+                    <li key={uc} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                      <span>{uc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="space-y-3 lg:col-span-6">
+              <div className="flex items-center gap-1.5">
+                <HelpCircle className="h-4 w-4 text-emerald-500" />
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
+                  Frequently Asked Questions
+                </h2>
+              </div>
+              <dl className="space-y-3">
+                {seo.faq.map((item) => (
+                  <div
+                    key={item.q}
+                    className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-950/60"
+                  >
+                    <dt className="text-xs font-semibold text-slate-800 dark:text-zinc-200">
+                      {item.q}
+                    </dt>
+                    <dd className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
+                      {item.a}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

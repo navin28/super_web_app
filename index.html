@@ -3,21 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LocalForge — 100% Local Developer Super-App</title>
+    <title>LocalForge — 28 Free 100% Local Developer, Vibe-Coding &amp; MCP Tools</title>
     <meta
       name="description"
-      content="Zero-backend, privacy-first developer and vibe-coder super-app. 28 local tools running strictly in browser RAM, Web Workers, and WebAssembly."
+      content="28 fast, privacy-first developer, vibe-coding, MCP routing, DuckDB-WASM SQL, document conversion, and DevOps tools running strictly in browser RAM, Web Workers, and WebAssembly. Zero uploads, offline PWA, MIT open source."
     />
     <meta name="theme-color" content="#09090b" />
     <link rel="canonical" href="https://localforge.cc/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt Directory" href="/llms.txt" />
 
     <!-- Open Graph / Social Card -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="LocalForge" />
     <meta property="og:url" content="https://localforge.cc/" />
-    <meta property="og:title" content="LocalForge — 100% Local Developer Super-App" />
+    <meta property="og:title" content="LocalForge — 28 Free 100% Local Developer, Vibe-Coding &amp; MCP Tools" />
     <meta
       property="og:description"
       content="28 privacy-first vibe-coding, MCP routing, DuckDB-WASM SQL, document conversion, and DevOps tools. Zero data leaves your browser."
@@ -26,12 +27,49 @@
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="LocalForge — 100% Local Developer Super-App" />
+    <meta name="twitter:title" content="LocalForge — 28 Free 100% Local Developer, Vibe-Coding &amp; MCP Tools" />
     <meta
       name="twitter:description"
       content="28 privacy-first vibe-coding, MCP routing, DuckDB-WASM SQL, document conversion, and DevOps tools. Zero data leaves your browser."
     />
     <meta name="twitter:image" content="https://localforge.cc/og-image.png" />
+
+    <!-- Structured Data for Google Search, Google AI Overviews & AI Crawlers -->
+    <script id="lf-static-jsonld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "LocalForge",
+            "url": "https://localforge.cc/",
+            "description": "100% client-side zero-backend developer, vibe-coding, MCP routing, DuckDB-WASM SQL, and document conversion super-app."
+          },
+          {
+            "@type": "WebApplication",
+            "name": "LocalForge Developer Super-App",
+            "url": "https://localforge.cc/",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any (Web Browser / Offline PWA)",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "featureList": [
+              "Folder-to-Prompt Flattener (XML & Markdown)",
+              "Pre-Prompt Secret & PII Scrubber with RAM-only Re-hydrate",
+              "Web Worker BPE Token Counter (Claude, Gemini, OpenAI)",
+              "JSON to JSON Schema, TypeScript, Zod & Pydantic Studio",
+              "Universal MCP Config Generator, Router Planner & Token Auditor",
+              "Local DuckDB-WASM SQL Explorer for 100MB+ CSV, Parquet & JSONL",
+              "PDF, DOCX & HTML to Clean Markdown Converter",
+              "Markdown + Mermaid + KaTeX Studio with SVG/PNG/PDF Export",
+              "Local Web Crypto JWT Verifier, Regex Lab, Cron Simulator & CIDR Calculator",
+              "Sandboxed HTML/Tailwind & React Previewer, SVG Optimizer & Image Compressor"
+            ]
+          }
+        ]
+      }
+    </script>
+
     <script>
       (function () {
         try {
@@ -52,7 +90,42 @@
     </script>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
-    <div id="root"></div>
+    <div id="root">
+      <main style="max-width:860px;margin:0 auto;padding:32px 20px;font-family:system-ui,sans-serif;line-height:1.6">
+        <h1>LocalForge — 100% Local Zero-Backend Developer Super-App</h1>
+        <p>28 privacy-first developer, vibe-coding, MCP routing, DuckDB-WASM SQL, document conversion, and DevOps tools running strictly in browser RAM, Web Workers, and WebAssembly. Zero data leaves your browser. Free, offline PWA, MIT open source.</p>
+        <ul>
+          <li><a href="/tool/folder-to-prompt">Folder-to-Prompt Flattener</a></li>
+          <li><a href="/tool/secret-scrubber">Pre-Prompt Secret &amp; PII Scrubber</a></li>
+          <li><a href="/tool/token-counter">Token Counter &amp; Context Visualizer</a></li>
+          <li><a href="/tool/schema-studio">Structured Output Schema Studio (JSON Schema, TS, Zod, Pydantic)</a></li>
+          <li><a href="/tool/code-diff-checker">AI Output &amp; Code Diff Checker</a></li>
+          <li><a href="/tool/instruction-builder">CLAUDE.md / AGENTS.md / .cursorrules / SKILL.md Builder</a></li>
+          <li><a href="/tool/mcp-config-generator">Universal MCP Config Generator &amp; Merger</a></li>
+          <li><a href="/tool/mcp-router-planner">MCP Router &amp; Namespace Planner</a></li>
+          <li><a href="/tool/schema-token-auditor">MCP Tool Schema Token Auditor</a></li>
+          <li><a href="/tool/mcp-trace-inspector">JSON-RPC 2.0 / MCP Trace Inspector</a></li>
+          <li><a href="/tool/localhost-mcp-tester">Direct Localhost MCP Tester</a></li>
+          <li><a href="/tool/agent-workflow-visualizer">Agent Handoff &amp; Workflow Visualizer</a></li>
+          <li><a href="/tool/doc-to-markdown">PDF / DOCX / HTML to Clean Markdown Converter</a></li>
+          <li><a href="/tool/data-sql-explorer">CSV / Parquet / JSONL SQL Explorer (DuckDB-WASM)</a></li>
+          <li><a href="/tool/config-converter">Universal Config Converter (JSON, YAML, TOML, XML, .env)</a></li>
+          <li><a href="/tool/markdown-diagram-studio">Markdown + Mermaid + KaTeX Studio</a></li>
+          <li><a href="/tool/structured-log-viewer">Structured Log / NDJSON Viewer</a></li>
+          <li><a href="/tool/jwt-decoder">JWT Decoder &amp; Web Crypto Signature Verifier</a></li>
+          <li><a href="/tool/curl-converter">cURL to Python, JS fetch, Go &amp; HTTPie Converter</a></li>
+          <li><a href="/tool/regex-lab">Regex Lab &amp; Capture Group Inspector</a></li>
+          <li><a href="/tool/cron-simulator">Cron Expression Simulator</a></li>
+          <li><a href="/tool/crypto-id-toolkit">Base64, SHA-256/HMAC &amp; Bulk UUIDv7/ULID/NanoID Generator</a></li>
+          <li><a href="/tool/cidr-calculator">CIDR &amp; Subnet Calculator</a></li>
+          <li><a href="/tool/ui-snippet-previewer">Instant HTML/Tailwind &amp; React Snippet Previewer</a></li>
+          <li><a href="/tool/svg-optimizer">SVG Optimizer &amp; React/Vue Converter</a></li>
+          <li><a href="/tool/image-compressor">Image Compressor (WebP/AVIF) &amp; Favicon/OG Pack</a></li>
+          <li><a href="/tool/color-palette-checker">HEX/OKLCH Color &amp; WCAG Contrast Palette Checker</a></li>
+        </ul>
+        <p>AI &amp; Crawler Discovery: <a href="/llms.txt">llms.txt</a> | <a href="/llms-full.txt">llms-full.txt</a> | <a href="/tools.json">tools.json</a> | <a href="/sitemap.xml">sitemap.xml</a></p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
